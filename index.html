@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI PROMPT HUB</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#090912;
+color:white;
+}
+header{
+text-align:center;
+padding:30px 12px;
+background:linear-gradient(135deg,#240044,#090912);
+}
+header h1{color:#d58aff;font-size:30px}
+header p{color:#bbb}
+.search{
+width:90%;
+padding:15px;
+margin:20px 5%;
+border:1px solid #a34aff;
+border-radius:12px;
+background:#171525;
+color:white;
+font-size:16px;
+}
+.container{padding:15px}
+.card{
+background:#171525;
+border:1px solid #39304d;
+padding:17px;
+border-radius:15px;
+margin-bottom:15px;
+}
+.card h3{color:#d58aff}
+.card p{color:#ddd;line-height:1.6}
+button{
+background:linear-gradient(90deg,#8a2be2,#d000ff);
+border:0;
+padding:11px 20px;
+border-radius:9px;
+color:white;
+font-weight:bold;
+}
+footer{text-align:center;color:#aaa;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ AI PROMPT HUB</h1>
+<p>100 Amazing AI Photo Prompts</p>
+</header>
+
+<input class="search" id="search"
+placeholder="🔍 Search your AI prompt..."
+oninput="showPrompts()">
+
+<div class="container" id="prompts"></div>
+
+<footer>© 2026 AI PROMPT HUB</footer>
+
+<script>
+let prompts = [
+"Royal Indian Boy Cinematic Portrait, luxury black outfit, dramatic lighting, ultra realistic 8K",
+"Stylish Boy Portrait, neon purple background, cinematic photography",
+"Professional Instagram Profile Picture, studio lighting, realistic portrait",
+"Luxury Fashion Portrait, black suit, premium studio photography",
+"Cyberpunk Portrait, futuristic neon city, cinematic atmosphere",
+"Traditional Indian Portrait, elegant kurta, warm golden lighting",
+"3D Cartoon Character Portrait, colorful cinematic design",
+"Anime Boy Portrait, dramatic sky, beautiful artwork",
+"Royal King Portrait, golden crown, luxury palace background",
+"Nature Portrait, beautiful green forest, cinematic photography"
+];
+
+for(let i=11;i<=100;i++){
+prompts.push("Cinematic AI Portrait Style "+i+", ultra realistic photography, professional lighting, 8K quality");
+}
+
+function showPrompts(){
+let q=document.getElementById("search").value.toLowerCase();
+let html="";
+prompts.forEach((p,i)=>{
+if(p.toLowerCase().includes(q)){
+html+=`<div class="card">
+<h3>AI PROMPT #${i+1}</h3>
+<p>${p}</p>
+<button onclick="copyPrompt(${i})">COPY PROMPT</button>
+</div>`;
+}
+});
+document.getElementById("prompts").innerHTML=html;
+}
+
+function copyPrompt(i){
+navigator.clipboard.writeText(prompts[i]);
+alert("Prompt Copied!");
+}
+
+showPrompts();
+</script>
+</body>
+</html>0
+
